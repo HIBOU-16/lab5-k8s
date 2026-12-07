@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Lab 5</title></head>
+<body style="font-family:sans-serif;text-align:center;margin-top:60px">
+  <h1>Application 3-tiers sur Kubernetes</h1>
+  <p id="out">Chargement...</p>
+  <script>
+    fetch('/api/visits')
+      .then(r => r.json())
+      .then(d => document.getElementById('out').textContent =
+        'Visites : ' + d.visits + ' (servi par le pod ' + d.pod + ')')
+      .catch(e => document.getElementById('out').textContent = 'Erreur : ' + e);
+  </script>
+</body>
+</html>
